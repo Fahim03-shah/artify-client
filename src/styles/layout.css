@@ -1,0 +1,364 @@
+/* Navbar, footer and the shell used by the login and register pages. */
+
+.page {
+  min-height: calc(100vh - var(--nav-h));
+}
+
+/* ---------- Logo (same size in the navbar, footer and auth pages) ---------- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.logo svg {
+  width: 34px;
+  height: 34px;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: var(--nav-h);
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-link {
+  position: relative;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.nav-link:hover {
+  background: var(--bg-soft);
+  color: var(--ink);
+}
+
+.nav-link.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar__auth {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar__panel-auth {
+  display: none;
+}
+
+.navbar__burger {
+  display: none;
+}
+
+.user-menu {
+  position: relative;
+}
+
+.user-menu__trigger {
+  display: block;
+  padding: 2px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.user-menu__panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 250px;
+  padding-top: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.user-menu.is-open .user-menu__panel {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.user-menu__card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  box-shadow: var(--shadow-md);
+}
+
+.user-menu__name {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-menu__email {
+  overflow: hidden;
+  margin-top: -8px;
+  color: var(--ink-mute);
+  font-size: 0.85rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-soft);
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.2fr;
+  gap: 48px;
+  padding-block: 56px 40px;
+}
+
+.footer__blurb {
+  max-width: 340px;
+  margin-top: 14px;
+  color: var(--ink-soft);
+}
+
+.footer__heading {
+  margin-bottom: 14px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.footer__list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+}
+
+.footer__list a:hover {
+  color: var(--accent);
+}
+
+.footer__list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer__list svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--ink);
+  transition: all 0.2s;
+}
+
+.socials a:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  transform: translateY(-2px);
+}
+
+.footer__bottom {
+  padding-block: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-mute);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ---------- Auth pages ---------- */
+.auth {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: calc(100vh - var(--nav-h));
+}
+
+.auth__art {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 18px;
+  padding: 56px;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 60% at 85% 12%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 62%),
+    radial-gradient(60% 55% at 10% 92%, rgba(232, 168, 70, 0.4), transparent 62%),
+    var(--bg-soft);
+  border-right: 1px solid var(--line);
+}
+
+.auth__frame {
+  position: absolute;
+  top: 56px;
+  right: 56px;
+  width: 190px;
+  aspect-ratio: 4 / 5;
+  padding: 12px;
+  background: var(--mat);
+  box-shadow: var(--shadow-lg);
+  transform: rotate(4deg);
+}
+
+.auth__frame div {
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 70% 28%, #f3c969 0 16%, transparent 17%),
+    linear-gradient(160deg, #cf4627 0 46%, #8c2c1a 46% 70%, #3f1d14 70%);
+}
+
+.auth__quote {
+  max-width: 420px;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 2.6vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.auth__note {
+  max-width: 400px;
+  color: var(--ink-soft);
+}
+
+.auth__panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.auth__card {
+  width: min(440px, 100%);
+}
+
+.auth__title {
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+}
+
+.auth__sub {
+  margin: 10px 0 28px;
+  color: var(--ink-soft);
+}
+
+.auth__form {
+  display: grid;
+  gap: 18px;
+}
+
+.auth__divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 6px 0;
+  color: var(--ink-mute);
+  font-size: 0.85rem;
+}
+
+.auth__divider::before,
+.auth__divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.auth__switch {
+  margin-top: 26px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.auth__switch a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.auth__switch a:hover {
+  text-decoration: underline;
+}
+
+.rules {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-mute);
+  font-size: 0.82rem;
+}
+
+.rules li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rules li.is-ok {
+  color: var(--good);
+}
