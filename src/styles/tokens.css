@@ -1,0 +1,181 @@
+/* Design tokens, reset and typography. Light is the default, [data-theme='dark'] overrides it. */
+:root {
+  --bg: #faf6ef;
+  --bg-elev: #ffffff;
+  --bg-soft: #f2ebe0;
+  --ink: #1d1a17;
+  --ink-soft: #4f4842;
+  --ink-mute: #7d746b;
+  --line: #e8dfd2;
+  --line-strong: #d6c9b8;
+  --accent: #cf4627;
+  --accent-hover: #b53a1f;
+  --accent-ink: #ffffff;
+  --accent-soft: #fbe5dd;
+  --good: #2f7d4f;
+  --danger: #b3261e;
+  --mat: #fffdf8;
+  --shadow-sm: 0 1px 2px rgba(29, 26, 23, 0.06);
+  --shadow-md: 0 14px 34px -16px rgba(29, 26, 23, 0.28);
+  --shadow-lg: 0 30px 70px -30px rgba(29, 26, 23, 0.45);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --nav-h: 72px;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #13100e;
+  --bg-elev: #1c1815;
+  --bg-soft: #25201c;
+  --ink: #f5efe7;
+  --ink-soft: #cfc5b9;
+  --ink-mute: #978d81;
+  --line: #332d27;
+  --line-strong: #463e36;
+  --accent: #ff7a4d;
+  --accent-hover: #ff9368;
+  --accent-ink: #1b0e07;
+  --accent-soft: #3b2117;
+  --good: #6fcf97;
+  --danger: #ff8a80;
+  --mat: #efe7da;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 14px 34px -16px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 30px 70px -30px rgba(0, 0, 0, 0.85);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.section {
+  padding-block: 72px;
+}
+
+.section--tint {
+  background: var(--bg-soft);
+  border-block: 1px solid var(--line);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* One heading style for every section on every page. */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.section-eyebrow {
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+}
+
+.section-sub {
+  max-width: 560px;
+  margin-top: 10px;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
